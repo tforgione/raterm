@@ -367,7 +367,14 @@ pub fn run(config: Config, command: &[String], title: String) -> Result<(), Erro
         });
     }
 
-    events::pump(session.clone(), output, modes, redraw, proxy);
+    events::pump(
+        session.clone(),
+        output,
+        modes,
+        redraw,
+        proxy,
+        config.dynamic_title,
+    );
 
     {
         // Programs can make the cursor blink (DECSCUSR), whatever the

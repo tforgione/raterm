@@ -44,7 +44,7 @@ impl Redraw {
 }
 
 /// Feeds the terminal with what the program writes, in a thread: tells the
-/// loop the new title, keeps the modes, asks for a redraw after each batch,
+/// loop the new title if `dynamic_title`, keeps the modes, asks for a redraw after each batch,
 /// and tells the loop when the program exits.
 pub(super) fn pump(
     session: Arc<Session>,
@@ -52,10 +52,11 @@ pub(super) fn pump(
     modes: Arc<Mutex<Modes>>,
     redraw: Arc<Redraw>,
     proxy: EventLoopProxy<UserEvent>,
+    dynamic_title: bool,
 ) {
     thread::spawn(move || {
         session.pump(output, |update| {
-            if let Some(title) = update.title {
+            if let Some(title) = update.title.filter(|_| dynamic_title) {
                 let _ = proxy.send_event(UserEvent::Title(title));
             }
             if let Some(m) = update.modes {

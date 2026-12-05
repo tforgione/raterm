@@ -142,7 +142,7 @@ pub fn run(config: Config, command: &[String], title: String) -> Result<(), Erro
     menu::install();
     // tao sends no `Resized` for the first size of the window on macOS.
     view.borrow_mut().resized();
-    events::pump(session, output, modes, redraw, proxy);
+    events::pump(session, output, modes, redraw, proxy, config.dynamic_title);
 
     event_loop.run(move |event, _, control_flow| {
         let mut v = view.borrow_mut();
