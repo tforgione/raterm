@@ -259,6 +259,8 @@ pub(super) fn block_style(config: &Config, cell_width: f64, scale: f64) -> Strin
 html, body {{ margin: 0; color: var(--fg); background: {page}; overflow: hidden; }}
 body {{ font: {size}pt/1.5 {family}; padding: 4px 0; overflow-x: auto; }}
 a {{ color: var(--c4); }}
+/* 600 instead of WebKit's 700: full bold is heavy on a dark background. */
+b, strong {{ font-weight: 600; }}
 pre, code {{ font-family: {mono}; font-size: 0.9em; }}
 :not(pre) > code {{ color: var(--inline-code); background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 4px; padding: 0.1em 0.35em;
